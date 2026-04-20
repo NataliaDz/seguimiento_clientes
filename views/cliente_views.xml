@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista List -->
+    <record id="view_seguimiento_cliente_list" model="ir.ui.view">
+        <field name="name">seguimiento.cliente.list</field>
+        <field name="model">seguimiento.clientes</field>
+        <field name="arch" type="xml">
+            <list string="Clientes">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="estado"/>
+                <field name="fecha"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Form -->
+    <record id="view_seguimiento_cliente_form" model="ir.ui.view">
+        <field name="name">seguimiento.cliente.form</field>
+        <field name="model">seguimiento.clientes</field>
+        <field name="arch" type="xml">
+            <form string="Seguimiento de Cliente">
+                <header>
+                    <button name="action_realizado" string="Marcar Realizado" type="object" class="oe_highlight" invisible="estado != 'pendiente'"/>
+                    <button name="action_pendiente" string="Marcar Pendiente" type="object" invisible="estado != 'realizado'"/>
+                    <field name="estado" widget="statusbar" statusbar_visible="pendiente,realizado"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Información">
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="fecha"/>
+                        </group>
+                    </group>
+                    <group string="Notas">
+                        <field name="notas"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Search -->
+    <record id="view_seguimiento_cliente_search" model="ir.ui.view">
+        <field name="name">seguimiento.cliente.search</field>
+        <field name="model">seguimiento.clientes</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Seguimientos">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <filter string="Pendiente" name="pendiente" domain="[('estado','=','pendiente')]"/>
+                <filter string="Realizado" name="realizado" domain="[('estado','=','realizado')]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción principal -->
+    <record id="action_seguimiento_clientes" model="ir.actions.act_window">
+        <field name="name">Seguimiento Clientes</field>
+        <field name="res_model">seguimiento.clientes</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_pendiente': 1}</field>
+    </record>
+
+    <!-- Menú raíz -->
+    <menuitem id="menu_seguimiento_clientes_root"
+              name="Seguimiento Clientes"
+              sequence="10"/>
+
+    <!-- Submenú -->
+    <menuitem id="menu_seguimiento_clientes"
+              name="Clientes"
+              parent="menu_seguimiento_clientes_root"
+              action="action_seguimiento_clientes"
+              sequence="1"/>
+</odoo>
