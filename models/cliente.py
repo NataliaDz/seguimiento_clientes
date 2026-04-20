@@ -32,9 +32,9 @@ class Cliente(models.Model):
         required=True
     )
 
-    _sql_constraints = [
-        ('name_unique', 'unique(name)', 'Ya existe un seguimiento con este nombre.')
-    ]
+# _sql_constraints = [
+    #     ('name_unique', 'unique(name)', 'Ya existe un seguimiento con este nombre.')
+    # ]
 
     def action_realizado(self):
         self.write({'estado': 'realizado'})
